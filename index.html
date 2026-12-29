@@ -38,6 +38,11 @@
   #nama { flex:1; min-width:0 }
   #bar a { color:#fff; font-size:13px }
   #isi { flex:1; border:0; width:100% }
+  header { align-items:center }
+  .info { display:flex; flex-wrap:wrap; gap:12px }
+  .info div { background:#fff; color:#5b6b7c; border-radius:12px; padding:10px 18px; font-size:13px; min-width:130px }
+  .info b { display:block; margin-top:2px; font-size:20px; color:#14324a }
+  .pilih { font-size:18px; margin:0 0 14px }
 </style>
 </head>
 <body>
@@ -45,8 +50,9 @@
 <main>
   <header>
     <h1>Portal Armada</h1>
-    <p>Total menu: <b id="total"></b> &nbsp; Last update: <b id="update"></b></p>
+    <div class="info"><div>Total menu<b id="total"></b></div><div>Last update<b id="update"></b></div></div>
   </header>
+  <h3 class="pilih">Pilih menu</h3>
   <div id="kartu"></div>
 </main>
 <div id="layar" hidden>
