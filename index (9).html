@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal Transport Support</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin:0; font-family:"Segoe UI",system-ui,sans-serif; display:flex; min-height:100vh; background:#eef1f4; color:#172033 }
+  nav { width:230px; flex:none; background:#14324a; padding:16px 10px }
+  nav strong { display:block; color:#fff; font-size:17px; padding:0 10px 14px }
+  nav a { display:block; color:#dbe7f0; text-decoration:none; padding:10px; border-radius:6px; font-size:14px }
+  nav a:hover, nav a:focus-visible { background:#f2b705; color:#14324a }
+  main { flex:1; min-width:0; padding:24px }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; border-bottom:3px solid #f2b705; padding-bottom:12px; margin-bottom:20px }
+  h1 { font-size:22px; margin:0 }
+  header p { margin:0; font-size:14px }
+  #kartu { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px }
+  .kartu { background:#fff; border:1px solid #d5dde5; border-radius:10px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:16px }
+  .kartu h2 { font-size:16px; margin:0 }
+  .kartu a { align-self:flex-start; background:#14324a; color:#fff; text-decoration:none; padding:8px 18px; border-radius:6px; font-size:14px }
+  @media (max-width:640px) { body { flex-direction:column } nav { width:100% } main { padding:16px } }
+  nav { background:linear-gradient(180deg,#0f2a43,#1b4a6b); }
+  nav a { display:flex; gap:10px; align-items:center; margin-bottom:4px; border-radius:10px; transition:background .2s }
+  nav a:hover, nav a:focus-visible { background:rgba(255,255,255,.14); color:#fff }
+  header { border:0; border-radius:16px; padding:20px; color:#fff; background:linear-gradient(120deg,#14324a,#22688f) }
+  #kartu { grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px }
+  .kartu { border:0; border-top:5px solid var(--w); border-radius:16px; padding:20px; box-shadow:0 4px 14px rgba(20,50,74,.1); transition:transform .2s,box-shadow .2s }
+  .kartu:hover { transform:translateY(-4px); box-shadow:0 12px 26px rgba(20,50,74,.18) }
+  .ikon { width:52px; height:52px; border-radius:14px; display:grid; place-items:center; font-size:26px; background:color-mix(in srgb,var(--w) 16%,white) }
+  .kartu a { align-self:stretch; text-align:center; background:var(--w); border-radius:10px; padding:10px; font-weight:600 }
+  .kartu a:hover { filter:brightness(1.12) }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important } }
+  #layar { position:fixed; inset:0; z-index:5; display:flex; flex-direction:column-reverse; background:#fff }
+  #layar[hidden] { display:none }
+  #bar { padding-bottom:calc(10px + env(safe-area-inset-bottom)) !important; flex-wrap:wrap; display:flex; align-items:center; gap:12px; padding:10px 14px; background:#14324a; color:#fff }
+  #bar button { border:0; border-radius:8px; padding:9px 14px; font-weight:600; background:#f2b705; color:#14324a; cursor:pointer }
+  #nama { flex:1; min-width:0 }
+  #bar a { color:#fff; font-size:13px }
+  #isi { flex:1; border:0; width:100% }
+</style>
+</head>
+<body>
+<nav id="nav"><strong>Transport Support</strong></nav>
+<main>
+  <header>
+    <h1>Portal Armada</h1>
+    <p>Total menu: <b id="total"></b> &nbsp; Last update: <b id="update"></b></p>
+  </header>
+  <div id="kartu"></div>
+</main>
+<div id="layar" hidden>
+  <div id="bar"><button id="kembali">← Kembali ke menu portal</button><b id="nama"></b><a id="tab" target="_blank" rel="noopener">Buka di tab baru</a></div>
+  <iframe id="isi" title="Aplikasi" allow="camera; geolocation; clipboard-write"></iframe>
+</div>
+<script>
+  const menu = [
+    ["Form Req Mobil OPS", "https://ptkawanlamasejahtera.github.io/KLGGO/"],
+    ["Daily Service", "https://ptkawanlamasejahtera.github.io/fleetdailyservicecontrol/"],
+    ["Monitoring Dokumen Armada", "https://ptkawanlamasejahtera.github.io/MonitoringDokumenArmada/"],
+    ["Monitoring Asset Armada", "https://rahmatpambudi-dot.github.io/Master_Asset/"],
+    ["Form Tes Drive", "https://ptkawanlamasejahtera.github.io/tes-drive-form-new/"],
+    ["Projek Pengecekan Kabin Armada", "https://ptkawanlamasejahtera.github.io/kondisiKabin/"],
+    ["Dashboard Accident", "https://rahmatpambudi-dot.github.io/zero_accident/dashboard_accident.html"],
+    ["Data Branding Armada", "https://ptkawanlamasejahtera.github.io/Dashboardbrandingarmada/"],
+    ["Check Point Armada FBI", "https://ptkawanlamasejahtera.github.io/checklist-kendaraan/"],
+    ["Check Point AHI/HCI/KLS", "https://ptkawanlamasejahtera.github.io/checkpoint/"]
+  ];
+  const link = (teks, url) => {
+    const a = document.createElement("a");
+    a.textContent = teks; a.href = url; a.target = "_blank"; a.rel = "noopener";
+    return a;
+  };
+  const hias = [["📝","#2563eb"],["🔧","#0f766e"],["📄","#7c3aed"],["📦","#b45309"],["🚗","#be123c"],["🔍","#0369a1"],["⚠️","#c2410c"],["🎨","#a21caf"],["✅","#15803d"],["📋","#4338ca"]];
+  menu.forEach(([nama, url], i) => {
+    const [ikon, warna] = hias[i % hias.length];
+    const n = link(nama, url); n.prepend(ikon);
+    document.getElementById("nav").append(n);
+    const k = document.createElement("div"); k.className = "kartu"; k.style.setProperty("--w", warna);
+    const g = document.createElement("div"); g.className = "ikon"; g.textContent = ikon;
+    const h = document.createElement("h2"); h.textContent = nama;
+    k.append(g, h, link("Buka aplikasi", url));
+    document.getElementById("kartu").append(k);
+  });
+  document.getElementById("total").textContent = menu.length;
+  document.getElementById("update").textContent =
+    new Date(document.lastModified).toLocaleDateString("id-ID", { dateStyle: "long" });
+  const el = id => document.getElementById(id);
+  function tampil() {
+    const m = menu[Number(location.hash.slice(1)) - 1];
+    el("layar").hidden = !m;
+    el("isi").src = m ? m[1] : "about:blank";
+    if (m) { el("nama").textContent = m[0]; el("tab").href = m[1]; }
+  }
+  document.querySelectorAll("#nav a, #kartu a").forEach(a => {
+    a.onclick = e => {
+      e.preventDefault();
+      location.hash = menu.findIndex(m => m[1] === a.getAttribute("href")) + 1;
+    };
+  });
+  el("kembali").onclick = () => { location.hash = ""; };
+  addEventListener("hashchange", tampil);
+  tampil();
+</script>
+</body>
+</html>
