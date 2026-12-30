@@ -143,6 +143,11 @@
     d.append(link(n, u));
     document.getElementById("gsisi").append(link(`${i + 1}. ${n}`, u));
   });
+  const nav = document.getElementById("nav");
+  const armada = document.createElement("details"); armada.open = true;
+  armada.innerHTML = "<summary>🚚 Menu Armada</summary>";
+  armada.append(...nav.querySelectorAll(":scope > a"));
+  nav.append(armada);
   document.getElementById("nav").append(d);
   document.getElementById("total").textContent = menu.length + 1;
 })();
