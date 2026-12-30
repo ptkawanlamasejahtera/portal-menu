@@ -139,9 +139,14 @@
   document.querySelector("main").append(box);
   const d = document.createElement("details");
   d.innerHTML = "<summary>📊 Menu GS</summary>";
+  const awal = menu.length;
   sheets.forEach(([n, u], i) => {
-    d.append(link(n, u));
-    document.getElementById("gsisi").append(link(`${i + 1}. ${n}`, u));
+    const nomor = awal + i + 1;
+    menu.push([n, u]);
+    const a = link(n, u), b = link(`${i + 1}. ${n}`, u);
+    [a, b].forEach(x => x.onclick = e => { e.preventDefault(); location.hash = nomor; });
+    d.append(a);
+    document.getElementById("gsisi").append(b);
   });
   const nav = document.getElementById("nav");
   const armada = document.createElement("details"); armada.open = true;
@@ -149,7 +154,8 @@
   armada.append(...nav.querySelectorAll(":scope > a"));
   nav.append(armada);
   document.getElementById("nav").append(d);
-  document.getElementById("total").textContent = menu.length + 1;
+  document.getElementById("total").textContent = awal + 1;
+  tampil();
 })();
 </script>
 </body>
