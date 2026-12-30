@@ -108,5 +108,44 @@
   addEventListener("hashchange", tampil);
   tampil();
 </script>
+<style>
+  #gs { margin-top:28px; background:#fff; border-top:5px solid #15803d; border-radius:16px; padding:20px; box-shadow:0 4px 14px rgba(20,50,74,.1) }
+  #gs h2 { font-size:18px; margin:0 0 14px }
+  #gsisi { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px }
+  #gsisi a { border:1px solid #d5dde5; border-radius:10px; padding:12px; color:#14324a; text-decoration:none; font-size:14px; font-weight:600 }
+  #gsisi a:hover, #gsisi a:focus-visible { background:#eaf6ee; border-color:#15803d }
+  nav summary { color:#dbe7f0; padding:10px; cursor:pointer; font-size:14px }
+  nav details a { margin-left:14px; font-size:13px }
+</style>
+<script>
+(() => {
+  const sheets = [
+    ["Daily Update Service Armada DC Jababeka", "https://docs.google.com/spreadsheets/d/1vriVYS8slECd95I4adhxjOdiyFU13mbPBzyxOhee3Jk/edit?pli=1&gid=0#gid=0"],
+    ["Proses KIR Bulanan MR", "https://docs.google.com/spreadsheets/d/13zAXHP-tIEhu70bJr0P4QXtrHeCukzojXMuP8GQitgo/edit?gid=638753102#gid=638753102"],
+    ["Monitoring Armada Sewa Harian", "https://docs.google.com/spreadsheets/d/1G6-vB3twoOmqBFfjd-HnN9hZE7_ojFZckZZUWNVKwgA/edit?gid=1016329896#gid=1016329896"],
+    ["Schedule Kerja Transport Support", "https://docs.google.com/spreadsheets/d/16hsup47ifyqlp_sPmvSjIBEgCXlVOE0GfulEcniZYXc/edit?gid=1317235763#gid=1317235763"],
+    ["Preventif Tail Lift", "https://docs.google.com/spreadsheets/d/1WlSs9oHeR5GK09BGPwt62JTzuAwMDHclptZG98Xxmvw/edit?gid=409533188#gid=409533188"],
+    ["Form Booking Service Site Cikarang (Respons)", "https://docs.google.com/spreadsheets/d/1SM57N4nPKFZIvLWaiObhfFsqe1ChRXsYdrdPo4yRSOE/edit?gid=136103480#gid=136103480"],
+    ["KPI Support", "https://docs.google.com/spreadsheets/d/1zvwbaNirmMnYEZukd1QKD-_Oe9409hdwjg7m7LTsARU/edit?gid=151267991#gid=151267991"],
+    ["Monitoring Ban, Per, Jok, Kaca Film DC Jababeka", "https://docs.google.com/spreadsheets/d/1cQEW4GREppnW44REyclCTW47oQ9VzEp1-LrwlRMD_Kk/edit?gid=1876203759#gid=1876203759"],
+    ["Record Serah Terima Request Aset / Purchase Request", "https://docs.google.com/spreadsheets/d/1AUMBV27SGRxnEEMmY7cv8e-_FdkHd-Bu7vaDmOONH6o/edit?gid=0#gid=0"],
+    ["Checkpoint Armada - Report", "https://docs.google.com/spreadsheets/d/14YrPa4iVivPXBb2_hokNUCVO92JXAgSM2jc7EoAf6Ws/edit?gid=1631391136#gid=1631391136"],
+    ["Checklist Kendaraan FBI - Report", "https://docs.google.com/spreadsheets/d/1Dz49pSWroTwyT8CvemQBeFyHaP5_57xytVfKfWvgIdA/edit?gid=536344338#gid=536344338"],
+    ["Plan Peremajaan TRP x MR 2027", "https://docs.google.com/spreadsheets/d/1tzfMVJLEkK7MMlXUoss80UKoQGP0C41UEz-5NbOS2bs/edit?gid=1910329904#gid=1910329904"],
+    ["Armada SCM Jan 2024-2027", "https://docs.google.com/spreadsheets/d/11yDXKDTgLyflk7qvlsrThKb38Jz78fRwfuTH-q7zvfo/edit?gid=1714549616#gid=1714549616"]
+  ];
+  const box = document.createElement("section"); box.id = "gs";
+  box.innerHTML = '<h2>📊 Menu GS</h2><div id="gsisi"></div>';
+  document.querySelector("main").append(box);
+  const d = document.createElement("details");
+  d.innerHTML = "<summary>📊 Menu GS</summary>";
+  sheets.forEach(([n, u], i) => {
+    d.append(link(n, u));
+    document.getElementById("gsisi").append(link(`${i + 1}. ${n}`, u));
+  });
+  document.getElementById("nav").append(d);
+  document.getElementById("total").textContent = menu.length + 1;
+})();
+</script>
 </body>
 </html>
